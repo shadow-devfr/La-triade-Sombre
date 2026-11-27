@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable — La Triade Sombre</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3cf8a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306070a'/%3E%3Ccircle cx='32' cy='30' r='14' fill='%23f3cf8a' opacity='.25'/%3E%3Cpath d='M25 22h14l-3 16h-8z' fill='%23f3cf8a'/%3E%3Cpath d='M23 22h18l-5-6h-8z' fill='%23eceef3'/%3E%3Cpath d='M30 38h4v12h-4z' fill='%23eceef3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--void:#06070a;--moon:#eceef3;--mist:#8b90a0;--lamp:#f3cf8a;--line:rgba(236,238,243,.08);--ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Cormorant",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--glow:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--void);color:var(--moon);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:8px}
+
+/* ── Décor ── */
+.sky{position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(1px 1px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 72% 12%,#fff7,transparent),
+  radial-gradient(1px 1px at 44% 26%,#fff6,transparent),radial-gradient(1.5px 1.5px at 88% 34%,#fff8,transparent),
+  radial-gradient(1px 1px at 24% 46%,#fff5,transparent),radial-gradient(1px 1px at 60% 8%,#fff7,transparent),
+  radial-gradient(1px 1px at 6% 62%,#fff4,transparent),radial-gradient(1px 1px at 94% 58%,#fff5,transparent),
+  linear-gradient(#05060a,#0c0f17 70%,#07080b)}
+.pool{position:fixed;left:50%;top:0;width:1100px;height:1100px;translate:-50% -28%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(243,207,138,.22),rgba(243,207,138,.05) 50%,transparent);opacity:var(--glow);transition:opacity .6s}
+.ground{position:fixed;left:0;right:0;bottom:0;height:22vh;pointer-events:none;
+  background:linear-gradient(transparent,rgba(3,4,6,.9)),radial-gradient(ellipse 50% 60% at 50% 100%,rgba(243,207,138,calc(var(--glow)*.12)),transparent)}
+
+/* ── Mise en page ── */
+.page{position:relative;min-height:100svh;display:grid;place-items:center;padding:40px 20px 60px}
+.card{width:min(620px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:21px;font-weight:700;min-height:44px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--mist);transition:background-color .4s,box-shadow .4s}
+.lit .brand i{background:var(--lamp);box-shadow:0 0 12px 2px rgba(243,207,138,.7)}
+.status{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(236,238,243,.05);
+  box-shadow:0 0 0 1px var(--line) inset;font-size:13px;color:var(--mist);font-variant-numeric:tabular-nums}
+.status b{width:7px;height:7px;border-radius:50%;background:#ff9a8a}
+.status.ok b{background:#7ee2a8}
+
+/* ── Réverbère cliquable ── */
+.lampbtn{position:relative;width:150px;height:250px;margin-bottom:18px;border-radius:24px;-webkit-tap-highlight-color:transparent}
+.lampbtn svg{width:100%;height:100%;overflow:visible}
+.lampbtn .bulb{fill:#2a2d36;transition:fill .15s}
+.lampbtn .halo{opacity:0;transition:opacity .15s}
+.lit .lampbtn .bulb{fill:#fff3da}
+.lit .lampbtn .halo{opacity:1;transition:opacity .8s}
+.off .lampbtn .halo{animation:sputter 6s steps(1) infinite}
+.off .lampbtn .bulb{animation:sputterB 6s steps(1) infinite}
+@keyframes sputter{0%,100%{opacity:0}10%{opacity:.5}11%{opacity:0}13%{opacity:.3}14%{opacity:0}}
+@keyframes sputterB{0%,100%{fill:#2a2d36}10%{fill:#d9c9a6}11%{fill:#2a2d36}13%{fill:#a89a7d}14%{fill:#2a2d36}}
+.lampbtn:hover .post{stroke:#2b2e38}
+.lampbtn.shake{animation:shake .4s}
+@keyframes shake{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.tap{position:absolute;left:100%;top:30px;white-space:nowrap;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--lamp);
+  margin-left:4px;transition:opacity .4s,transform .4s var(--ease)}
+.tap::before{content:"";display:inline-block;width:26px;height:1px;background:var(--lamp);vertical-align:middle;margin-right:8px;opacity:.6}
+.lit .tap{opacity:0;transform:translateX(8px)}
+@media (max-width:600px){.tap{left:50%;top:auto;bottom:-6px;translate:-50% 100%;margin:0}.tap::before{display:none}}
+
+.code{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--lamp);margin:18px 0 6px;font-variant-numeric:tabular-nums}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(46px,8vw,76px);line-height:1;margin-bottom:16px;text-wrap:balance}
+.msg{color:#b6b9c4;font-size:17px;line-height:1.6;max-width:32em;text-wrap:pretty}
+.path{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;
+  padding:1px 8px;border-radius:6px;background:rgba(236,238,243,.06);color:var(--moon);font-size:15px}
+
+/* suggestion */
+.suggest{margin-top:22px;display:inline-flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:16px;
+  background:rgba(243,207,138,.08);box-shadow:0 0 0 1px rgba(243,207,138,.3) inset;font-size:15px}
+.suggest a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--lamp);color:var(--void);font-weight:700}
+.suggest[hidden]{display:none}
+
+/* liens qui apparaissent avec la lumière */
+.ways{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;margin-top:32px}
+.way{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;text-align:left;min-height:64px;
+  background:rgba(14,16,22,.8);box-shadow:0 0 0 1px var(--line) inset;transition:background-color .2s,box-shadow .2s,transform .2s var(--ease)}
+.way:hover{background:rgba(24,27,36,.9);box-shadow:0 0 0 1px rgba(243,207,138,.3) inset}
+.way:active{transform:scale(.98)}
+.way svg{width:20px;height:20px;flex:none;color:var(--lamp)}
+.way b{display:block;font-weight:600;font-size:15px}
+.way span{display:block;font-size:13px;color:var(--mist)}
+.ways .way{opacity:.35;filter:blur(1.5px);transition:opacity .6s,filter .6s,background-color .2s,box-shadow .2s,transform .2s var(--ease)}
+.lit .ways .way{opacity:1;filter:none}
+.lit .ways .way:nth-child(2){transition-delay:.08s}.lit .ways .way:nth-child(3){transition-delay:.16s}.lit .ways .way:nth-child(4){transition-delay:.24s}
+@media (max-width:520px){.ways{grid-template-columns:1fr}}
+
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;
+  background:rgba(236,238,243,.05);box-shadow:0 0 0 1px var(--line) inset;transition:background-color .2s,transform .15s var(--ease)}
+.btn:hover{background:rgba(236,238,243,.1)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:16px;height:16px}
+
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;padding:12px 18px;border-radius:14px;background:var(--moon);color:var(--void);
+  font-weight:600;font-size:14px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .35s var(--ease);z-index:9}
+.toast.show{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="off">
+<div class="sky" aria-hidden="true"></div>
+<div class="pool" aria-hidden="true"></div>
+<div class="ground" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="/"><i></i>La Triade Sombre</a>
+  <span class="status" id="status" aria-live="polite"><b></b><span id="statusTxt">Page introuvable</span></span>
+</header>
+
+<main class="page">
+  <div class="card">
+    <button class="lampbtn" id="lamp" type="button" aria-label="Rallumer le réverbère">
+      <svg viewBox="0 0 150 250" aria-hidden="true">
+        <defs><radialGradient id="g"><stop offset="0" stop-color="#ffecc4" stop-opacity=".95"/><stop offset=".3" stop-color="#f3cf8a" stop-opacity=".3"/><stop offset="1" stop-color="#f3cf8a" stop-opacity="0"/></radialGradient></defs>
+        <circle class="halo" cx="60" cy="56" r="80" fill="url(#g)"/>
+        <path class="post" d="M60 30c0-12 8-18 22-18h6V250" fill="none" stroke="#1d2028" stroke-width="6" stroke-linecap="round"/>
+        <rect x="78" y="224" width="20" height="26" rx="3" fill="#1d2028"/>
+        <path d="M44 40h32l-9-12H53z" fill="#1d2028"/>
+        <path class="bulb" d="M48 40h24l-4 28H52z"/>
+        <path d="M48 40h24l-4 28H52z" fill="none" stroke="#1d2028" stroke-width="2"/>
+        <path d="M50 70h20" stroke="#1d2028" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="tap" aria-hidden="true">Clique pour rallumer</span>
+    </button>
+
+    <p class="code" id="code">Erreur 404</p>
+    <h1 id="title">Le réverbère s'est éteint</h1>
+    <p class="msg" id="msg">La page <span class="path" id="path">/</span> n'existe pas ou a été déplacée.</p>
+
+    <p class="suggest" id="suggest" hidden><span id="suggestTxt">Tu cherchais peut-être</span><a id="suggestLink" href="/">Ouvrir</a></p>
+
+    <nav class="ways" aria-label="Où aller">
+      <a class="way" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span><b>Accueil</b><span>Revenir sous le réverbère</span></span></a>
+      <a class="way" href="/#key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3m-3 3 2.5 2.5"/></svg><span><b>Rôle Key</b><span>Tarifs et paiement</span></span></a>
+      <a class="way" href="/#partenaires"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><span><b>Partenaires</b><span>Les projets des amis</span></span></a>
+      <a class="way" href="https://discord.gg/2TRVFHBH7C" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.3a18.3 18.3 0 0 0-5.5 0l-.6-1.3a19.7 19.7 0 0 0-4.9 1.5C.5 9-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.2-2a13 13 0 0 1-1.9-.9l.4-.3c3.9 1.8 8.2 1.8 12.1 0l.4.3a12.3 12.3 0 0 1-1.9.9l1.2 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg><span><b>Discord</b><span>Le serveur, lui, est allumé</span></span></a>
+    </nav>
+
+    <div class="actions">
+      <button class="btn" type="button" onclick="history.length > 1 ? history.back() : location.href='/'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Page précédente</button>
+      <button class="btn" type="button" onclick="location.reload()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Recharger</button>
+      <button class="btn" type="button" id="report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h11l-1 4 6 1-2 7H5"/></svg>Signaler le problème</button>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status">Rapport copié. Colle-le dans #tickets.</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const code = /^\d{3}$/.test(params.get('code') || '') ? params.get('code') : '404';
+  const path = decodeURIComponent(location.pathname + location.hash);
+  $('path').textContent = path;
+
+  /* Messages selon le type d'erreur : 404.html?code=500, ?code=503… */
+  const texts = {
+    '403': ['Cette porte est fermée à clé', "Tu n'as pas accès à cette page. Si tu penses que c'est une erreur, préviens-nous sur le Discord."],
+    '500': ['Le réverbère a grillé', "Le site a un souci de notre côté. Réessaie dans quelques minutes, ou signale-le sur le Discord."],
+    '503': ['Le site fait une pause', "Maintenance en cours. Le serveur Discord reste ouvert pendant ce temps."]
+  };
+  $('code').textContent = 'Erreur ' + code;
+  if (texts[code]) { $('title').textContent = texts[code][0]; $('msg').textContent = texts[code][1]; $('statusTxt').textContent = 'Erreur ' + code; }
+
+  /* Hors ligne : message adapté, et rechargement auto au retour de la connexion */
+  const net = () => {
+    if (!navigator.onLine) {
+      $('code').textContent = 'Hors ligne'; $('title').textContent = 'Plus de courant dans la rue';
+      $('msg').textContent = "Ta connexion internet est coupée. La page se rechargera toute seule dès qu'elle revient.";
+      $('statusTxt').textContent = 'Connexion perdue'; $('status').classList.remove('ok');
+    }
+  };
+  addEventListener('offline', net);
+  addEventListener('online', () => { $('statusTxt').textContent = 'Connexion revenue'; $('status').classList.add('ok'); setTimeout(() => location.reload(), 800); });
+  net();
+
+  /* Suggestion : devine la bonne page à partir de l'adresse tapée */
+  const routes = [
+    {k:['key','cle','clé','role','tarif','prix','acheter','buy','shop','boutique'], to:'/#key', name:'les tarifs du rôle Key'},
+    {k:['pay','paypal','paiement','payer'], to:'/#payer', name:'la page de paiement'},
+    {k:['partenaire','partner','plugin','pote'], to:'/#partenaires', name:'les partenaires'},
+    {k:['faq','question','aide','help'], to:'/#faq', name:'les questions fréquentes'},
+    {k:['charte','regle','règle','rules'], to:'/#charte', name:'la charte'},
+    {k:['cgv','vente','condition'], to:'/legal.html#cgv', name:'les conditions de vente'},
+    {k:['mention','legal','légal','confidential','privacy','rgpd'], to:'/legal.html', name:'les informations légales'},
+    {k:['discord','invite','join','rejoindre'], to:'https://discord.gg/2TRVFHBH7C', name:'le serveur Discord'},
+    {k:['index','home','accueil'], to:'/', name:"l'accueil"}
+  ];
+  const p = path.toLowerCase();
+  const hit = code === '404' && routes.find(r => r.k.some(w => p.includes(w)));
+  if (hit) { $('suggestTxt').textContent = 'Tu cherchais peut-être ' + hit.name + ' ?'; $('suggestLink').href = hit.to; $('suggest').hidden = false; }
+
+  /* Le réverbère : un clic, il crachote puis se rallume */
+  const lamp = $('lamp'), body = document.body, root = document.documentElement;
+  let busy = false;
+  const setGlow = v => root.style.setProperty('--glow', v);
+  lamp.addEventListener('click', () => {
+    if (busy) return;
+    if (body.classList.contains('lit')) {        // re-clic : on éteint
+      body.classList.replace('lit', 'off'); setGlow(0); lamp.setAttribute('aria-label', 'Rallumer le réverbère'); return;
+    }
+    busy = true; body.classList.remove('off'); lamp.classList.add('shake');
+    const seq = [1, 0, .6, 0, 0, 1];
+    seq.forEach((v, i) => setTimeout(() => {
+      body.classList.toggle('lit', v > 0); setGlow(v);
+      if (i === seq.length - 1) { busy = false; lamp.classList.remove('shake'); lamp.setAttribute('aria-label', 'Éteindre le réverbère'); }
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : i * 110));
+  });
+
+  /* Rapport de bug à coller dans un ticket */
+  $('report').addEventListener('click', async () => {
+    const r = ['Rapport de bug — La Triade Sombre', 'Erreur : ' + $('code').textContent, 'Adresse : ' + location.href,
+      'Venu de : ' + (document.referrer || 'lien direct'), 'Date : ' + new Date().toLocaleString('fr-FR'), 'Navigateur : ' + navigator.userAgent].join('\n');
+    try { await navigator.clipboard.writeText(r); } catch {}
+    $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 2600);
+    window.open('https://discord.gg/2TRVFHBH7C', '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
